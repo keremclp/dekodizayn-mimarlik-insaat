@@ -7,7 +7,7 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - Next.js App Router, React ve TypeScript kullanılacak.
 - CSS altyapısı Tailwind CSS v4 olacak.
 - Node.js 24 LTS ve npm kullanılacak.
-- Site Türkçe ve tek sayfalı olacak.
+- Site Türkçe ve çok sayfalı olacak; ana sayfa özet ve yönlendirme görevi görecek, ayrıntılı içerikler kendi sayfalarında sunulacak.
 - Arayüz sade bir kurumsal şablon görünümünde değil; güçlü, premium ve proje odaklı bir mimarlık vitrini olarak tasarlanacak.
 - Görsel yön; Vesya'nın kurumsal mimari yapısı, Ward & Co'nun rafine proje sunumu ve YODEZEEN'in kontrollü sinematik etkisini birleştirecek; hiçbir site birebir kopyalanmayacak.
 - Tam ekran proje fotoğrafları, güçlü tipografi, asimetrik yerleşimler, antrasit yüzeyler ve kontrollü mat bronz/şampanya vurgular kullanılacak.
@@ -15,17 +15,32 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - Gold/bronz renk ve glassmorphism yalnızca vurgu amacıyla kullanılacak; aşırı parlak altın, yoğun efekt ve hazır tema hissinden kaçınılacak.
 - İçerikler merkezi, tip güvenli TypeScript dosyalarında tutulacak.
 - Proje görselleri ilk sürümde repository içinde saklanacak.
+- Müşteri materyalleri gelene kadar tasarım ve geliştirme açıkça işaretlenmiş dummy içeriklerle ilerleyebilecek.
+- Dummy içerikler gerçek firma verisi veya tamamlanmış DekoDizayn projesi gibi sunulmayacak ve yayın sürümünde bulunmayacak.
 - Yayın sürümünde firmanın gerçek işlerini temsil etmeyen villa, render veya stok proje görseli kullanılmayacak.
 - Admin paneli, CMS, veritabanı, iletişim formu ve kullanıcı hesabı olmayacak.
 - Analitik, reklam etiketi ve kapsamlı SEO çalışması yapılmayacak.
 - Hosting ve domain bağlantısı ayrı bir batch olarak daha sonra ele alınacak.
 - GitHub, hosting ve domain hesapları ajans tarafından yönetilecek.
+- Proje mevcut Git repository içinde `main` dalı temel alınarak geliştirilecek.
+
+## Sayfa ve route yapısı
+
+- `/` — **Ana Sayfa:** Three.js destekli hero, güven göstergeleri, hizmet özetleri, seçili projeler, süreç özeti, kısa firma anlatımı ve iletişim CTA'sı.
+- `/hizmetler` — **Hizmetler:** Dört ana hizmetin ayrıntılı anlatımı, hizmet kapsamları ve çalışma yaklaşımı.
+- `/projeler` — **Projeler:** Kategorili proje galerisi, proje künyeleri ve lightbox deneyimi.
+- `/hakkimizda` — **Hakkımızda:** Firma yaklaşımı, çalışma prensipleri, hizmet bölgesi ve süreç anlatımı.
+- `/iletisim` — **İletişim:** WhatsApp, telefon, e-posta, sosyal medya ve İstanbul/çevresi hizmet bilgileri; iletişim formu bulunmayacak.
+- `not-found` — **404:** Geçersiz adresleri ana sayfa, projeler ve iletişim sayfalarına yönlendiren teknik hata görünümü.
+- İlk sürümde ayrı hizmet detayı, proje detayı, blog, admin, giriş veya kayıt sayfası olmayacak.
 
 ---
 
 ## Batch 0 — İçerik ve materyal hazırlığı
 
 **Amaç:** Kodlama sırasında geçici içeriklerin tasarım ve geliştirme kararlarını bozmasını önlemek.
+
+> Müşteri materyallerinin tamamlanması Batch 1–6 çalışmalarını engellemez. Eksik içerikler merkezi yapılandırmada `isPlaceholder: true` olarak işaretlenmiş dummy verilerle temsil edilir. Gerçek içerik değişimi ve placeholder temizliği Batch 7'de zorunlu yayın kapısıdır.
 
 ### Görevler
 
@@ -48,12 +63,28 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Kullanılabilecek gerçek deneyim ve proje rakamlarını doğrula.
 - [ ] Eksik veya kullanılmayacak içerikleri açıkça listele.
 
+### Dummy içerik çalışma seti
+
+- [ ] Gerçek logo gelene kadar metin tabanlı geçici `DekoDizayn` wordmark hazırla.
+- [ ] Geçici wordmark'ın nihai logo olmadığını merkezi içerik durumunda işaretle.
+- [ ] Kesin slogan ve hero başlığı gelene kadar kullanılacak taslak metinleri belirle.
+- [ ] Hero ve galeri yerleşimini test etmek için tutarlı en/boy oranlarında lisanslı veya temsili görseller seç.
+- [ ] Temsili görselleri gerçek DekoDizayn projesi gibi etiketleme.
+- [ ] Dummy proje kayıtlarına kategori, bölge ve kısa açıklama ekle.
+- [ ] Dummy proje ve görsel kayıtlarını `isPlaceholder: true` olarak işaretle.
+- [ ] Gerçek WhatsApp, telefon ve e-posta gelene kadar ilgili bağlantıları pasif tut.
+- [ ] Sahte telefon numarası, e-posta adresi veya sosyal medya hesabına yönlendirme oluşturma.
+- [ ] Doğrulanmış deneyim ve proje rakamları gelene kadar sayısal güven göstergelerini gizle.
+- [ ] Dummy içeriklerin tek merkezden gerçek müşteri verileriyle değiştirilebildiğini doğrula.
+
 ### Batch kabul kriterleri
 
 - [ ] Gerçek içeriklerle devam edilebilecek materyal listesi hazır.
 - [ ] Eksik güven rakamlarının sitede gösterilmeyeceği doğrulandı.
 - [ ] Yayına çıkabilecek ve yalnızca geliştirmede kullanılabilecek materyaller ayrıldı.
 - [ ] Hero, hizmetler, projeler, hakkımızda ve iletişim alanları için yeterli görsel çeşitliliği sağlandı.
+- [ ] Eksik müşteri materyalleri için dummy karşılıklar ve placeholder durumları tanımlandı.
+- [ ] Dummy içeriklerle geliştirmenin devam edebileceği, fakat yayın yapılamayacağı doğrulandı.
 - [ ] **BATCH 0 TAMAMLANDI**
 
 ---
@@ -64,33 +95,37 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 
 ### Görevler
 
-- [ ] Next.js App Router projesini oluştur.
-- [ ] TypeScript strict yapılandırmasını etkinleştir.
-- [ ] Tailwind CSS v4 ve PostCSS yapılandırmasını kur.
-- [ ] Node.js 24 LTS sürüm tanımını ekle.
-- [ ] npm ve `package-lock.json` kullanımını sabitle.
-- [ ] ESLint yapılandırmasını doğrula.
-- [ ] Ayrı `type-check` komutu ekle.
-- [ ] Production build komutunu doğrula.
-- [ ] `src/` tabanlı klasör mimarisini oluştur.
-- [ ] `@/*` import alias yapılandırmasını doğrula.
-- [ ] Merkezi içerik ve yapılandırma klasörlerini oluştur.
-- [ ] `SiteConfig` tipini oluştur.
-- [ ] `Service` tipini oluştur.
-- [ ] `Project` ve `ProjectCategory` tiplerini oluştur.
-- [ ] `ProcessStep` tipini oluştur.
-- [ ] `TrustMetric` tipini oluştur.
-- [ ] Gerekli `.gitignore` kurallarını doğrula.
-- [ ] Gerekirse `.env.example` oluştur; gizli veya gerçek değer ekleme.
+- [x] Mevcut çalışma klasörünün Git repository olduğunu ve aktif dalın `main` olduğunu doğrula.
+- [x] Next.js App Router projesini oluştur.
+- [x] TypeScript strict yapılandırmasını etkinleştir.
+- [x] Tailwind CSS v4 ve PostCSS yapılandırmasını kur.
+- [x] Node.js 24 LTS sürüm tanımını ekle.
+- [x] npm ve `package-lock.json` kullanımını sabitle.
+- [x] ESLint yapılandırmasını doğrula.
+- [x] Ayrı `type-check` komutu ekle.
+- [x] Production build komutunu doğrula.
+- [x] `src/` tabanlı klasör mimarisini oluştur.
+- [x] `@/*` import alias yapılandırmasını doğrula.
+- [x] Merkezi içerik ve yapılandırma klasörlerini oluştur.
+- [x] `SiteConfig` tipini oluştur.
+- [x] `Service` tipini oluştur.
+- [x] `Project` ve `ProjectCategory` tiplerini oluştur.
+- [x] `ProcessStep` tipini oluştur.
+- [x] `TrustMetric` tipini oluştur.
+- [x] Merkezi içerik tiplerine `isPlaceholder` veya eşdeğer içerik durumu alanını ekle.
+- [x] Zorunlu müşteri içeriklerinde kalan placeholder kayıtlarını raporlayan production doğrulaması oluştur.
+- [x] Placeholder iletişim bilgileri kullanıldığında WhatsApp, telefon ve e-posta aksiyonlarını pasif tut.
+- [x] Gerekli `.gitignore` kurallarını doğrula.
+- [x] Gerekirse `.env.example` oluştur; gizli veya gerçek değer ekleme.
 
 ### Batch kabul kriterleri
 
-- [ ] Geliştirme sunucusu hatasız çalışıyor.
-- [ ] TypeScript kontrolü hatasız tamamlanıyor.
-- [ ] ESLint kontrolü hatasız tamamlanıyor.
-- [ ] Production build hatasız tamamlanıyor.
-- [ ] Hosting veya domain bağlantısı yapılmadı.
-- [ ] **BATCH 1 TAMAMLANDI**
+- [x] Geliştirme sunucusu hatasız çalışıyor.
+- [x] TypeScript kontrolü hatasız tamamlanıyor.
+- [x] ESLint kontrolü hatasız tamamlanıyor.
+- [x] Production build hatasız tamamlanıyor.
+- [x] Hosting veya domain bağlantısı yapılmadı.
+- [x] **BATCH 1 TAMAMLANDI**
 
 ---
 
@@ -115,7 +150,8 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Hero üzerinde çalışan transparan/glass masaüstü üst menüyü oluştur.
 - [ ] Sayfa kaydırıldığında okunabilirliği koruyan sabit menü durumunu oluştur.
 - [ ] Erişilebilir mobil menüyü oluştur.
-- [ ] Sayfa içi bölüm bağlantılarını bağla.
+- [ ] Masaüstü ve mobil menüde ana sayfa, hizmetler, projeler, hakkımızda ve iletişim route bağlantılarını bağla.
+- [ ] Aktif sayfa durumunu menüde görsel ve erişilebilir biçimde göster.
 - [ ] Koyu ve premium tasarım dilini sürdüren footer iskeletini oluştur.
 - [ ] Fade, kontrollü görsel zoom ve içerik ortaya çıkma hareketleri için motion token'larını tanımla.
 - [ ] Ağır animasyon kütüphanesi eklemeden hafif CSS geçişlerini uygula.
@@ -125,7 +161,8 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 ### Batch kabul kriterleri
 
 - [ ] Sayfa kabuğu mobil ve masaüstünde düzgün görünüyor.
-- [ ] Masaüstü ve mobil menü doğru bölümlere gidiyor.
+- [ ] Masaüstü ve mobil menü doğru sayfalara gidiyor.
+- [ ] Aktif sayfa durumu doğru menü bağlantısında gösteriliyor.
 - [ ] Mobil menü klavye ile açılıp kapatılabiliyor.
 - [ ] Renk kontrastları ve focus durumları kullanılabilir durumda.
 - [ ] Tasarım sistemi sıradan ikon kartı veya hazır WordPress tema hissi oluşturmuyor.
@@ -136,7 +173,7 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 
 ## Batch 2.5 — Three.js görsel prototipi
 
-**Amaç:** Hero alanına, gerçek proje görselleriyle rekabet etmeyen; DekoDizayn'ın premium mimarlık kimliğini destekleyen hafif ve kontrollü bir 3D görsel imza eklenmesinin uygunluğunu prototiple doğrulamak.
+**Amaç:** Ana sayfanın hero alanına, gerçek proje görselleriyle rekabet etmeyen; DekoDizayn'ın premium mimarlık kimliğini destekleyen hafif ve kontrollü bir 3D görsel imza eklenmesinin uygunluğunu prototiple doğrulamak.
 
 > Bu batch deneysel bir karar kapısıdır. Prototip tasarıma yeterli değer katmazsa veya performans hedeflerini karşılamazsa Three.js entegrasyonu ana geliştirmeye alınmayacaktır.
 
@@ -175,9 +212,9 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 
 ---
 
-## Batch 3 — Ana içerik bölümleri
+## Batch 3 — Ana sayfa
 
-**Amaç:** Proje galerisi dışındaki kurumsal anlatımı tamamlamak.
+**Amaç:** Firmanın değer önerisini ilk bakışta anlatan ve ziyaretçiyi ayrıntılı iç sayfalara yönlendiren premium ana sayfayı oluşturmak.
 
 ### Görevler
 
@@ -193,15 +230,19 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Hero'dan sonraki bölüme yumuşak fakat belirgin görsel geçiş oluştur.
 - [ ] Koyu zemin ve büyük rakamlarla premium güven göstergeleri bölümünü oluştur.
 - [ ] Yalnızca doğrulanmış güven rakamlarını göster.
-- [ ] Hizmetleri küçük ikon kartları yerine büyük, görsel ve numaralandırılmış premium bloklar olarak tasarla.
-- [ ] `01` Mimari Tasarım ve Projelendirme hizmet bloğunu oluştur.
-- [ ] `02` Anahtar Teslim İç ve Dış Dekorasyon hizmet bloğunu oluştur.
-- [ ] `03` Konut ve İş Yeri Tadilatı hizmet bloğunu oluştur.
-- [ ] `04` Cephe Giydirme ve İnşaat Uygulamaları hizmet bloğunu oluştur.
+- [ ] Hizmet özetlerini küçük ikon kartları yerine büyük, görsel ve numaralandırılmış premium bloklar olarak tasarla.
+- [ ] `01` Mimari Tasarım ve Projelendirme hizmet özetini oluştur.
+- [ ] `02` Anahtar Teslim İç ve Dış Dekorasyon hizmet özetini oluştur.
+- [ ] `03` Konut ve İş Yeri Tadilatı hizmet özetini oluştur.
+- [ ] `04` Cephe Giydirme ve İnşaat Uygulamaları hizmet özetini oluştur.
 - [ ] Hizmet bloklarında hover/focus sırasında görsel zoom, koyu kaplama, kısa açıklama ve yön oku göster.
-- [ ] Dört aşamalı çalışma sürecini büyük numaralar ve mimari çizgi sistemiyle oluştur.
-- [ ] Hakkımızda bölümünü büyük görsel ve kısa firma anlatımından oluşan split layout olarak oluştur.
+- [ ] Hizmet özetlerinden `/hizmetler` sayfasına yönlendirme ekle.
+- [ ] Seçili projeler için `/projeler` sayfasına yönlendiren ana sayfa önizleme alanını hazırla.
+- [ ] Dört aşamalı çalışma sürecinin kısa özetini büyük numaralar ve mimari çizgi sistemiyle oluştur.
+- [ ] Hakkımızda önizlemesini büyük görsel ve kısa firma anlatımından oluşan split layout olarak oluştur.
+- [ ] Hakkımızda önizlemesinden `/hakkimizda` sayfasına yönlendirme ekle.
 - [ ] İstanbul ve çevresi hizmet vurgusunu ekle.
+- [ ] Ana sayfanın sonunda `/iletisim` sayfasına ve WhatsApp'a yönlendiren CTA oluştur.
 - [ ] Bütün metinleri merkezi TypeScript içerik dosyalarına taşı.
 
 ### Batch kabul kriterleri
@@ -211,18 +252,54 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] İçerik metinleri arayüz bileşenlerinin içine dağılmamış durumda.
 - [ ] Uydurma rakam veya müşteri yorumu bulunmuyor.
 - [ ] Hero mobilde okunabilir ve doğru kırpılıyor.
-- [ ] Hero, hizmetler, güven alanı, süreç ve hakkımızda bölümleri aynı premium tasarım dilini sürdürüyor.
+- [ ] Ana sayfa hizmet, proje, süreç ve firma konularını özetliyor; ayrıntıların tamamını tek sayfaya yığmıyor.
+- [ ] Hero, hizmet özetleri, güven alanı, süreç özeti ve hakkımızda önizlemesi aynı premium tasarım dilini sürdürüyor.
 - [ ] Hiçbir bölüm görsel olarak hero'nun kalitesinin belirgin biçimde altında kalmıyor.
 - [ ] **BATCH 3 TAMAMLANDI**
 
 ---
 
-## Batch 4 — Proje galerisi
+## Batch 3.5 — Hizmetler ve Hakkımızda sayfaları
 
-**Amaç:** Firmanın yaptığı işleri güçlü, düzenli ve erişilebilir bir portföy deneyimiyle göstermek.
+**Amaç:** Ana sayfada kısa tutulan kurumsal ve hizmet içeriklerini kendi route'larında anlaşılır, güçlü ve premium biçimde sunmak.
 
 ### Görevler
 
+- [ ] `/hizmetler` route'unu oluştur.
+- [ ] Hizmetler sayfası için iç sayfa hero alanı oluştur.
+- [ ] Mimari Tasarım ve Projelendirme hizmetini kapsam ve yaklaşımıyla ayrıntılı anlat.
+- [ ] Anahtar Teslim İç ve Dış Dekorasyon hizmetini kapsam ve yaklaşımıyla ayrıntılı anlat.
+- [ ] Konut ve İş Yeri Tadilatı hizmetini kapsam ve yaklaşımıyla ayrıntılı anlat.
+- [ ] Cephe Giydirme ve İnşaat Uygulamaları hizmetini kapsam ve yaklaşımıyla ayrıntılı anlat.
+- [ ] Hizmet bölümlerini ilgili proje kategorilerine ve iletişim CTA'sına bağla.
+- [ ] `/hakkimizda` route'unu oluştur.
+- [ ] Hakkımızda sayfası için iç sayfa hero alanı oluştur.
+- [ ] Firma yaklaşımı, işçilik anlayışı ve tek elden süreç yönetimi anlatımını oluştur.
+- [ ] Dört aşamalı çalışma sürecini ayrıntılı biçimde sun.
+- [ ] İstanbul ve çevresi hizmet bölgesini açıkça belirt.
+- [ ] Her iki sayfanın metinlerini merkezi TypeScript içerik dosyalarından besle.
+- [ ] İç sayfalarda ortak header, footer, CTA ve tasarım sistemini kullan.
+
+### Batch kabul kriterleri
+
+- [ ] `/hizmetler` ve `/hakkimizda` doğrudan URL ile açılıyor.
+- [ ] Ana sayfadaki özet bağlantıları doğru iç sayfaya gidiyor.
+- [ ] Hizmetler sayfası dört hizmeti birbirinden açıkça ayırıyor.
+- [ ] Hakkımızda sayfası kişi profili yerine firma yaklaşımını öne çıkarıyor.
+- [ ] İç sayfalar ana sayfanın zayıflatılmış kopyası gibi görünmüyor.
+- [ ] Mobil ve masaüstü menüde aktif sayfa durumu doğru gösteriliyor.
+- [ ] **BATCH 3.5 TAMAMLANDI**
+
+---
+
+## Batch 4 — Projeler sayfası ve galeri
+
+**Amaç:** Firmanın yaptığı işleri `/projeler` route'unda güçlü, düzenli ve erişilebilir bir portföy deneyimiyle göstermek; ana sayfada yalnızca seçili projeleri özetlemek.
+
+### Görevler
+
+- [ ] `/projeler` route'unu oluştur.
+- [ ] Projeler sayfası için iç sayfa hero ve kısa açıklama alanı oluştur.
 - [ ] Proje görsellerini dosya adı ve klasör yapısı açısından düzenle.
 - [ ] Görsellerin boyut ve kalite kontrolünü yap.
 - [ ] Proje verilerini merkezi içerik dosyasına ekle.
@@ -246,6 +323,8 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Sağ ve sol ok tuşlarıyla gezinmeyi ekle.
 - [ ] Lightbox focus yönetimini ekle.
 - [ ] Lightbox açıkken arka plan kaydırmasını kilitle.
+- [ ] `featured` projeleri ana sayfadaki seçili projeler alanına bağla.
+- [ ] Ana sayfadaki proje önizlemesinden `/projeler` sayfasına yönlendirme ekle.
 
 ### Batch kabul kriterleri
 
@@ -256,16 +335,19 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Eksik alt metin veya bozuk görsel bulunmuyor.
 - [ ] Galeri standart eşit kutulu bir şablon gibi görünmüyor; seçilmiş mimarlık portföyü hissi veriyor.
 - [ ] Hover ve lightbox hareketleri premium hissi destekliyor fakat kullanımı yavaşlatmıyor.
+- [ ] `/projeler` doğrudan URL ile açılıyor ve menüde aktif sayfa durumu gösteriliyor.
 - [ ] **BATCH 4 TAMAMLANDI**
 
 ---
 
-## Batch 5 — İletişim ve WhatsApp dönüşümü
+## Batch 5 — İletişim sayfası ve WhatsApp dönüşümü
 
-**Amaç:** Ziyaretçinin firmaya hızlı ve hatasız biçimde ulaşmasını sağlamak.
+**Amaç:** `/iletisim` route'u ve site genelindeki CTA'lar üzerinden ziyaretçinin firmaya hızlı ve hatasız biçimde ulaşmasını sağlamak.
 
 ### Görevler
 
+- [ ] `/iletisim` route'unu oluştur.
+- [ ] İletişim sayfası için iç sayfa hero ve hizmet bölgesi açıklaması oluştur.
 - [ ] Büyük proje görseli veya güçlü koyu yüzey üzerinde premium kapanış CTA bölümünü oluştur.
 - [ ] “Mekânınızı birlikte dönüştürelim” veya onaylanan kapanış mesajını büyük tipografiyle yerleştir.
 - [ ] WhatsApp numarasını merkezi yapılandırmaya ekle.
@@ -280,6 +362,7 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Harici bağlantılarda gerekli güvenlik özelliklerini ekle.
 - [ ] Footer'ı gerçek iletişim bilgileriyle tamamla.
 - [ ] Form veya veri toplama davranışı bulunmadığını doğrula.
+- [ ] Ana sayfa, hizmetler, projeler ve hakkımızda CTA'larını `/iletisim` route'una veya doğrudan WhatsApp'a bağla.
 
 ### Batch kabul kriterleri
 
@@ -289,6 +372,7 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Telefon ve e-posta bağlantıları doğru çalışıyor.
 - [ ] Geçici iletişim bilgisi kalmadı.
 - [ ] İletişim ve footer alanları sitenin geri kalanından kopuk veya standart hazır şablon gibi görünmüyor.
+- [ ] `/iletisim` doğrudan URL ile açılıyor ve menüde aktif sayfa durumu gösteriliyor.
 - [ ] **BATCH 5 TAMAMLANDI**
 
 ---
@@ -302,6 +386,7 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] 390 px mobil genişlikte tüm bölümleri kontrol et.
 - [ ] Tablet genişliklerinde tüm bölümleri kontrol et.
 - [ ] 1440 px masaüstü genişlikte tüm bölümleri kontrol et.
+- [ ] Ana sayfa, hizmetler, projeler, hakkımızda, iletişim ve 404 görünümlerini ayrı ayrı kontrol et.
 - [ ] Uzun Türkçe başlık ve metinlerin satır kırılımlarını kontrol et.
 - [ ] Büyük hero başlığının 320–430 px mobil genişliklerde kontrollü ölçeklendiğini doğrula.
 - [ ] Tam ekran hero görselinin farklı ekran oranlarında doğru odak noktasını koruduğunu doğrula.
@@ -324,6 +409,7 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] 390×844 mobil görünüm onaylandı.
 - [ ] 1440×900 masaüstü görünüm onaylandı.
 - [ ] Mobil menü, galeri ve WhatsApp butonu birlikte sorunsuz çalışıyor.
+- [ ] Sayfalar arası navigasyon ve tarayıcı geri/ileri davranışı sorunsuz çalışıyor.
 - [ ] Kritik erişilebilirlik hatası bulunmuyor.
 - [ ] Yatay taşma bulunmuyor.
 - [ ] Mobil görünüm, masaüstü tasarımın zayıflatılmış bir kopyası değil; kendi içinde güçlü ve premium görünüyor.
@@ -337,8 +423,8 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 
 ### Görevler
 
-- [ ] Site başlığını ekle.
-- [ ] Site açıklamasını ekle.
+- [ ] Her public route için açıklayıcı sayfa başlığı ekle.
+- [ ] Her public route için temel sayfa açıklaması ekle.
 - [ ] Favicon dosyalarını ekle.
 - [ ] WhatsApp ve sosyal medya paylaşım görselini hazırla.
 - [ ] Paylaşım görselini hero ile aynı premium renk, tipografi ve proje fotoğrafı diliyle hazırla.
@@ -347,6 +433,9 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] Playwright test altyapısını kur.
 - [ ] Masaüstü menü senaryosunu test et.
 - [ ] Mobil menü senaryosunu test et.
+- [ ] Ana sayfa, hizmetler, projeler, hakkımızda ve iletişim route'larının doğrudan açılmasını test et.
+- [ ] Menü aktif sayfa durumlarını test et.
+- [ ] Ana sayfadaki özet kartlarından ilgili iç sayfalara geçişleri test et.
 - [ ] Galeri filtrelerini test et.
 - [ ] Lightbox açma, gezinme ve kapatma davranışlarını test et.
 - [ ] WhatsApp URL'sini test et.
@@ -355,7 +444,11 @@ Bu doküman projenin aşama aşama geliştirilmesi için kullanılacaktır. Her 
 - [ ] ESLint kontrolünü çalıştır.
 - [ ] Production build çalıştır.
 - [ ] Geçici metin ve demo iletişim bilgisi araması yap.
+- [ ] Production placeholder doğrulamasını çalıştır ve zorunlu içeriklerin tamamının gerçek verilerle değiştirildiğini doğrula.
+- [ ] Geçici wordmark, taslak slogan ve temsili proje kayıtlarının kalmadığını doğrula.
+- [ ] WhatsApp, telefon ve e-posta aksiyonlarının gerçek müşteri bilgilerine bağlı olduğunu doğrula.
 - [ ] Bozuk bağlantı ve eksik görsel kontrolü yap.
+- [ ] Public route'larda beklenmeyen 404 veya hatalı yönlendirme bulunmadığını doğrula.
 - [ ] Tüm bölümlerde tipografi, renk, boşluk, radius, overlay ve hareket tutarlılığı denetimi yap.
 - [ ] Hazır tema kalıntısı, yabancı dilde demo metin, boş sosyal bağlantı veya jenerik stok içerik bulunmadığını doğrula.
 - [ ] Hero kalitesi ile sayfanın devamı arasında belirgin tasarım seviyesi düşüşü bulunmadığını doğrula.
